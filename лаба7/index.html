@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Доступный кастомный select</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <h1 class="page__title">Выбор способа доставки</h1>
+
+    <div id="live-region" class="visually-hidden" aria-live="polite"></div>
+
+    <div class="custom-select" id="delivery-select">
+      <label id="select-label" class="custom-select__label">
+        Выберите город доставки:
+      </label>
+
+      <button
+        type="button"
+        class="custom-select__trigger"
+        role="combobox"
+        aria-haspopup="listbox"
+        aria-expanded="false"
+        aria-labelledby="select-label select-value"
+        aria-controls="select-listbox"
+      >
+        <span id="select-value" class="custom-select__value">Москва</span>
+        <span class="custom-select__arrow" aria-hidden="true"></span>
+      </button>
+
+      <ul
+        id="select-listbox"
+        class="custom-select__list"
+        role="listbox"
+        tabindex="-1"
+        aria-labelledby="select-label"
+        hidden
+      >
+        <li
+          id="opt-1"
+          class="custom-select__option custom-select__option--selected"
+          role="option"
+          aria-selected="true"
+        >
+          Москва
+        </li>
+        <li
+          id="opt-2"
+          class="custom-select__option"
+          role="option"
+          aria-selected="false"
+        >
+          Санкт-Петербург
+        </li>
+        <li
+          id="opt-3"
+          class="custom-select__option"
+          role="option"
+          aria-selected="false"
+        >
+          Ставрополь
+        </li>
+        <li
+          id="opt-4"
+          class="custom-select__option"
+          role="option"
+          aria-selected="false"
+        >
+          Казань
+        </li>
+      </ul>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
