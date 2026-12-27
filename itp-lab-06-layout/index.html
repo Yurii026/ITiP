@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <!-- Обязательный мета-тег для корректного масштабирования на мобильных устройствах -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор резюме — Лабораторная работа №6</title>
+  <!-- Подключение таблицы стилей по структуре проекта -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page">
+
+  <!-- Шапка приложения (Блок app-header) -->
+  <header class="app-header">
+    <div class="app-header__container">
+      <div class="app-header__brand">
+        <span class="app-header__badge">ГР</span>
+        <h1 class="app-header__title">Генератор резюме</h1>
+      </div>
+
+      <!-- Панель управления (заготовка под JS и переключение темы на чистом CSS) -->
+      <div class="app-header__controls">
+        <label class="theme-switch" for="theme-toggle">
+          <input class="theme-switch__input" type="checkbox" id="theme-toggle">
+          <span class="theme-switch__label">Тёмная тема</span>
+        </label>
+        <button class="button button--primary" type="button">Скачать PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основной контент страницы (Блок workspace) -->
+  <main class="workspace">
+
+    <!-- Быстрая панель настройки данных (для оживления в ЛР №7) -->
+    <section class="editor-bar" aria-label="Быстрое редактирование">
+      <form class="editor-bar__form">
+        <div class="editor-bar__field">
+          <label class="editor-bar__label" for="input-name">ФИО кандидата</label>
+          <input class="editor-bar__input" type="text" id="input-name" value="Ташулин Юрий Вячеславович">
+        </div>
+        <div class="editor-bar__field">
+          <label class="editor-bar__label" for="input-role">Желаемая должность</label>
+          <input class="editor-bar__input" type="text" id="input-role" value="Разработчик (Junior)">
+        </div>
+        <div class="editor-bar__field">
+          <label class="editor-bar__label" for="input-city">Город</label>
+          <input class="editor-bar__input" type="text" id="input-city" value="Ставрополь">
+        </div>
+        <button class="button button--outline editor-bar__submit" type="button">Обновить макет</button>
+      </form>
+    </section>
+
+    <!-- Бланк резюме: сетка 1fr 3fr на десктопе (Блок resume) -->
+    <article class="resume">
+
+      <!-- Левая колонка: Сайдбар с контактами и навыками (1fr) -->
+      <aside class="resume__sidebar sidebar">
+
+        <!-- Блок профиля в сайдбаре -->
+        <div class="sidebar__profile">
+          <div class="sidebar__avatar" aria-hidden="true">ТЮ</div>
+          <h2 class="sidebar__name">Ташулин Юрий Вячеславович</h2>
+          <p class="sidebar__position">Разработчик</p>
+        </div>
+
+        <!-- Секция контактов (сетка min-content 1fr) -->
+        <section class="sidebar__section">
+          <h3 class="sidebar__heading">Контакты</h3>
+          <ul class="contact-list">
+            <li class="contact-list__item">
+              <span class="contact-list__key">Тел:</span>
+              <span class="contact-list__val">+7 (900) 000-00-00</span>
+            </li>
+            <li class="contact-list__item">
+              <span class="contact-list__key">Email:</span>
+              <span class="contact-list__val">y.tashulin@mail.ru</span>
+            </li>
+            <li class="contact-list__item">
+              <span class="contact-list__key">GitHub:</span>
+              <span class="contact-list__val">https://github.com/Yurii026/ITiP</span>
+            </li>
+            <li class="contact-list__item">
+              <span class="contact-list__key">Локация:</span>
+              <span class="contact-list__val">Россия, Ставрополь</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Секция технических навыков (Flexbox с переносом) -->
+        <section class="sidebar__section">
+          <h3 class="sidebar__heading">Навыки</h3>
+          <ul class="skills-list">
+            <li class="skills-list__tag">HTML5</li>
+            <li class="skills-list__tag">CSS3 / Grid</li>
+            <li class="skills-list__tag">Flexbox</li>
+            <li class="skills-list__tag">C++</li>
+            <li class="skills-list__tag">JavaScript ES6+</li>
+            <li class="skills-list__tag">Git / GitHub</li>
+          </ul>
+        </section>
+
+        <!-- Секция языков (сетка 1fr max-content) -->
+        <section class="sidebar__section">
+          <h3 class="sidebar__heading">Языки</h3>
+          <ul class="lang-list">
+            <li class="lang-list__item">
+              <span class="lang-list__name">Русский</span>
+              <span class="lang-list__level">Родной</span>
+            </li>
+          </ul>
+        </section>
+
+      </aside>
+
+      <!-- Правая колонка: Основной контент с опытом и образованием (3fr) -->
+      <div class="resume__main main-info">
+
+        <!-- Блок "О себе" -->
+        <section class="main-info__section">
+          <h3 class="main-info__heading">О себе</h3>
+          <p class="main-info__summary">
+            Студент направления «Программная инженерия», занимаюсь веб-разработкой и программированием на C++.
+            Проектирую семантические и адаптивные интерфейсы на HTML5, CSS Grid и Flexbox,
+            использую систему контроля версий Git для ведения проектов.
+          </p>
+        </section>
+
+        <!-- Блок "Опыт работы" -->
+        <section class="main-info__section">
+          <h3 class="main-info__heading">Опыт работы и проекты</h3>
+
+          <!-- Карточка опыта (сетка max-content 1fr для даты и описания) -->
+          <div class="experience-card">
+            <div class="experience-card__period">2026 — н.в.</div>
+            <div class="experience-card__content">
+              <h4 class="experience-card__role">Разработчик (учебные и личные проекты)</h4>
+              <p class="experience-card__company">Личная практика / СКФУ</p>
+              <ul class="experience-card__duties">
+                <li class="experience-card__duty">Разработка и вёрстка личного сайта с адаптивным интерфейсом на CSS Grid и Flexbox.</li>
+                <li class="experience-card__duty">Программирование алгоритмических задач, работа со строками, указателями и динамической памятью на C++.</li>
+                <li class="experience-card__duty">Ведение репозиториев и версионирование кода в GitHub.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Блок "Образование" -->
+        <section class="main-info__section">
+          <h3 class="main-info__heading">Образование</h3>
+          <div class="experience-card">
+            <div class="experience-card__period">2026 — н.в.</div>
+            <div class="experience-card__content">
+              <h4 class="experience-card__role">Бакалавриат, Программная инженерия</h4>
+              <p class="experience-card__company">
+                СКФУ, Институт информационных технологий и кибербезопасности,
+                Центр образовательных программ уровня ТОП ИТ, Кафедра программной инженерии
+              </p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Подвал страницы (Блок app-footer) -->
+  <footer class="app-footer">
+    <p class="app-footer__text">&copy; 2026 Генератор резюме — Лабораторная работа №6</p>
+  </footer>
+
+</body>
+</html>

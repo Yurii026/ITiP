@@ -1,0 +1,492 @@
+:root {
+  /* Цветовая палитра светлой темы */
+  --color-bg-page: #eef2f6;
+  --color-bg-surface: #ffffff;
+  --color-bg-sidebar: #1e293b;
+  --color-bg-tag: #334155;
+  --color-bg-input: #f8fafc;
+
+  /* Цвета текста */
+  --color-text-main: #1e293b;
+  --color-text-muted: #64748b;
+  --color-text-sidebar: #f8fafc;
+  --color-text-sidebar-muted: #94a3b8;
+
+  /* Акцентные цвета и границы */
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-border: #cbd5e1;
+
+  /* Тени и скругления */
+  --shadow-card: 0 10px 25px rgba(15, 23, 42, 0.08);
+  --radius-md: 12px;
+  --radius-sm: 6px;
+
+  /* Адаптивная типографика с использованием clamp(min, preferred, max) */
+  --font-size-h1: clamp(1.25rem, 2.5vw, 1.6rem);
+  --font-size-h2: clamp(1.35rem, 2.2vw, 1.75rem);
+  --font-size-h3: clamp(1rem, 1.5vw, 1.15rem);
+  --font-size-body: clamp(0.9rem, 1.1vw, 1rem);
+  --font-size-small: clamp(0.8rem, 0.95vw, 0.875rem);
+
+  /* Плавность переходов */
+  --transition-base: 0.25s ease;
+}
+
+/* Переопределение CSS-переменных при активации тёмной темы (без JS через :has) */
+.page:has(.theme-switch__input:checked) {
+  --color-bg-page: #0f172a;
+  --color-bg-surface: #1e293b;
+  --color-bg-sidebar: #020617;
+  --color-bg-tag: #1e293b;
+  --color-bg-input: #0f172a;
+  --color-text-main: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-border: #334155;
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Ключевые кадры для плавного появления блоков при загрузке страницы (без JS) */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+*,
+*::before,
+*::after {
+  /* Включает padding и border в общую ширину/высоту элемента */
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.page {
+  /* Основная сетка страницы: прижимает подвал к низу экрана */
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--font-size-body);
+  line-height: 1.55;
+  color: var(--color-text-main);
+  background-color: var(--color-bg-page);
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.app-header {
+  background-color: var(--color-bg-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 14px 16px;
+}
+
+.app-header__container {
+  /* Flexbox для разнесения логотипа и кнопок управления по краям */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.app-header__brand {
+  /* Выравнивание бейджа и названия в одну линию */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-header__badge {
+  /* Центрирование текста внутри квадратного значка */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 34px;
+  height: 34px;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+
+.app-header__title {
+  font-size: var(--font-size-h1);
+  font-weight: 700;
+}
+
+.app-header__controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Переключатель темы */
+.theme-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-size-small);
+  cursor: pointer;
+  user-select: none;
+}
+
+.theme-switch__input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* Универсальный БЭМ-блок кнопки */
+.button {
+  padding: 9px 16px;
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--transition-base), transform 0.15s ease;
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.button--primary {
+  color: #ffffff;
+  background-color: var(--color-accent);
+}
+
+.button--primary:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.button--outline {
+  color: var(--color-accent);
+  background-color: transparent;
+  border-color: var(--color-accent);
+}
+
+.button--outline:hover {
+  color: #ffffff;
+  background-color: var(--color-accent);
+}
+
+.workspace {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  /* Grid-сетка с отступом между панелью формы и листом резюме */
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+.editor-bar {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  /* CSS-анимация появления без JS */
+  animation: fadeSlideUp 0.5s ease both;
+}
+
+.editor-bar__form {
+  /* На мобильных устройствах поля располагаются в 1 колонку */
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.editor-bar__field {
+  /* Вертикальное расположение подписи над полем ввода */
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.editor-bar__label {
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.editor-bar__input {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: var(--font-size-small);
+  color: var(--color-text-main);
+  background-color: var(--color-bg-input);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.editor-bar__input:focus {
+  outline: 2px solid var(--color-accent);
+  border-color: transparent;
+}
+
+.resume {
+  /* На мобильных (базовый стиль): 1 колонка — сайдбар сверху, опыт снизу */
+  display: grid;
+  grid-template-columns: 1fr;
+  background-color: var(--color-bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  /* Анимация появления с небольшой задержкой */
+  animation: fadeSlideUp 0.65s ease 0.1s both;
+}
+
+/* --- Сайдбар с контактами и навыками --- */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px 20px;
+  color: var(--color-text-sidebar);
+  background-color: var(--color-bg-sidebar);
+}
+
+.sidebar__profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sidebar__avatar {
+  /* Идеальное центрирование инициалов через Flexbox */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 76px;
+  height: 76px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  border-radius: 50%;
+}
+
+.sidebar__name {
+  font-size: var(--font-size-h2);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.sidebar__position {
+  font-size: var(--font-size-small);
+  color: var(--color-text-sidebar-muted);
+}
+
+.sidebar__section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar__heading {
+  font-size: var(--font-size-h3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #60a5fa;
+}
+
+/* Список контактов: использование min-content для подписи и 1fr для значения */
+.contact-list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  font-size: var(--font-size-small);
+}
+
+.contact-list__item {
+  display: grid;
+  grid-template-columns: min-content 1fr;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.contact-list__key {
+  font-weight: 600;
+  color: var(--color-text-sidebar-muted);
+  white-space: nowrap;
+}
+
+.contact-list__val {
+  word-break: break-word;
+}
+
+/* Список навыков: Flexbox с переносом строк (flex-wrap) */
+.skills-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skills-list__tag {
+  padding: 5px 10px;
+  font-size: var(--font-size-small);
+  background-color: var(--color-bg-tag);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-sm);
+}
+
+/* Список языков: использование 1fr и max-content */
+.lang-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: var(--font-size-small);
+}
+
+.lang-list__item {
+  display: grid;
+  grid-template-columns: 1fr max-content;
+  gap: 10px;
+}
+
+.lang-list__level {
+  color: var(--color-text-sidebar-muted);
+}
+
+/* --- Основная колонка с опытом работы --- */
+.main-info {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 24px 20px;
+}
+
+.main-info__section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.main-info__heading {
+  font-size: var(--font-size-h3);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-accent);
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.main-info__summary {
+  color: var(--color-text-main);
+}
+
+/* Карточка опыта работы */
+.experience-card {
+  /* На мобильных дата располагается над описанием */
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.experience-card:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.experience-card__period {
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.experience-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.experience-card__role {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.experience-card__company {
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.experience-card__duties {
+  margin-top: 6px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.app-footer {
+  padding: 16px;
+  text-align: center;
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-bg-surface);
+}
+
+/* Планшеты (от 768px) */
+@media (min-width: 768px) {
+  .workspace {
+    padding: 32px 24px 48px;
+  }
+
+  /* Форма редактирования выстраивается в 2 колонки */
+  .editor-bar__form {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: end;
+  }
+
+  /* Внутри карточки опыта дата слева (max-content), описание справа (1fr) */
+  .experience-card {
+    grid-template-columns: max-content 1fr;
+    gap: 20px;
+  }
+
+  .experience-card__period {
+    min-width: 110px;
+  }
+}
+
+/* Десктопы (от 1024px) — строгая сетка 1fr 3fr по ТЗ варианта 14 */
+@media (min-width: 1024px) {
+  /* Форма в одну строку: 3 резиновых поля + кнопка по размеру контента */
+  .editor-bar__form {
+    grid-template-columns: repeat(3, 1fr) max-content;
+  }
+
+  /* Главная сетка резюме: 1 часть сайдбар, 3 части основной контент */
+  .resume {
+    grid-template-columns: 1fr 3fr;
+  }
+
+  .sidebar {
+    padding: 32px 24px;
+  }
+
+  .main-info {
+    padding: 32px 36px;
+  }
+}
