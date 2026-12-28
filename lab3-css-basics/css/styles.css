@@ -1,0 +1,252 @@
+/* универсальный селектор для сброса отступов */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* селектор тега для базовых настроек страницы */
+body {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #1f2937;
+  background-color: rgb(243, 244, 246);
+}
+
+/* групповой селектор для заголовков */
+h1, h2, h3 {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* селектор класса для шапки страницы */
+.page-header {
+  background-color: #1e293b;
+  color: #ffffff;
+  padding: 28px 20px;
+  text-align: center;
+  border-bottom: 4px solid #2563eb;
+}
+
+/* селектор идентификатора для главного заголовка */
+#main-title {
+  font-size: 28px;
+  color: #ffffff;
+  text-align: center;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.page-header__subtitle {
+  font-size: 15px;
+  font-style: italic;
+  color: rgb(203, 213, 225);
+  margin-bottom: 18px;
+}
+
+/* селектор потомков для ссылок в навигации */
+nav a {
+  display: inline-block;
+  color: #f8fafc;
+  background-color: rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 14px;
+  margin: 4px;
+  border-radius: 6px;
+}
+
+/* псевдокласс при наведении на ссылку */
+nav a:hover {
+  background-color: rgba(37, 99, 235, 0.85);
+  text-decoration: underline;
+}
+
+/* основной контейнер страницы */
+.page-main {
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.section-title {
+  font-size: 21px;
+  color: navy;
+  text-align: left;
+  text-decoration: underline;
+  margin-bottom: 16px;
+}
+
+/* блок поиска по вопросам */
+.search-box {
+  background-color: #ffffff;
+  padding: 20px;
+  margin-bottom: 24px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.search-box__label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #4b5563;
+  margin-bottom: 8px;
+}
+
+/* селектор атрибута для текстового поля */
+[type="text"] {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 15px;
+  color: #111827;
+  background-color: rgb(249, 250, 251);
+  border: 2px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+/* псевдокласс фокуса на текстовом поле */
+[type="text"]:focus {
+  outline: none;
+  border-color: #2563eb;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+/* список карточек с вопросами и ответами */
+.faq-list {
+  margin-bottom: 28px;
+}
+
+.faq-card {
+  background-color: #ffffff;
+  padding: 18px 22px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border-left: 4px solid #94a3b8;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+/* выделение первой карточки в списке */
+.faq-card:first-child {
+  border-left-color: green;
+}
+
+/* оформление чётных карточек */
+.faq-card:nth-child(even) {
+  background-color: rgba(248, 250, 252, 0.95);
+}
+
+/* модификатор для критического вопроса */
+.faq-card--critical {
+  background-color: rgb(254, 242, 242);
+  border-left-color: red;
+}
+
+.faq-card__question {
+  font-size: 18px;
+  color: #0f172a;
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.faq-card__answer {
+  font-size: 15px;
+  color: #374151;
+  text-align: justify;
+  margin-bottom: 10px;
+}
+
+/* выделение первой буквы ответа */
+.faq-card__answer::first-letter {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+/* выделение первой строки ответа */
+.faq-card__answer::first-line {
+  font-weight: 600;
+}
+
+.faq-card__meta {
+  font-size: 13px;
+  font-style: italic;
+  color: rgb(100, 116, 139);
+  text-align: right;
+}
+
+/* блок полезных ссылок */
+.resources {
+  background-color: #ffffff;
+  padding: 20px 22px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.resources__list {
+  list-style: none;
+}
+
+/* дочерний селектор для элементов списка */
+ul > li {
+  padding: 8px 0;
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+ul > li:last-child {
+  border-bottom: none;
+}
+
+/* добавление маркера перед ссылкой */
+.resources__link::before {
+  content: "→ ";
+  color: #2563eb;
+  font-weight: 700;
+}
+
+/* добавление пометки после ссылки */
+.resources__link::after {
+  content: " [Документация]";
+  font-size: 12px;
+  color: rgb(107, 114, 128);
+}
+
+.resources__link {
+  color: #1d4ed8;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.resources__link:hover {
+  text-decoration: underline;
+  color: navy;
+}
+
+/* зачёркивание устаревшей ссылки */
+.resources__item--deprecated .resources__link {
+  color: rgb(156, 163, 175);
+  text-decoration: line-through;
+}
+
+/* подвал страницы */
+.page-footer {
+  background-color: #0f172a;
+  color: rgb(203, 213, 225);
+  padding: 20px 16px;
+  text-align: center;
+  margin-top: 36px;
+}
+
+.page-footer__text {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.page-footer__note {
+  font-size: 13px;
+}
