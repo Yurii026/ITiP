@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ по сопровождению ПО | Лабораторная работа №4</title>
+
+  <!-- внешний способ подключения css -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- внутренний способ подключения css -->
+  <style>
+    .sla-banner {
+      background-color: rgb(239, 246, 255);
+      border-left: 4px solid #2563eb;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: #1e3a8a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- шапка страницы -->
+  <header class="page-header">
+    <h1 class="page-header__title" id="main-title">Центр сопровождения ПО: FAQ и документация</h1>
+    <p class="page-header__subtitle">База знаний службы технической поддержки и сопровождения программных продуктов</p>
+
+    <!-- навигация по разделам -->
+    <nav class="main-nav">
+      <a class="main-nav__link" href="#faq-section">Частые вопросы</a>
+      <a class="main-nav__link" href="#links-section">Полезные ссылки</a>
+      <a class="main-nav__link" href="#search-section">Поиск по базе</a>
+    </nav>
+  </header>
+
+  <!-- основной контент -->
+  <main class="page-main">
+
+    <!-- информационный баннер -->
+    <div class="sla-banner">
+      Регламент SLA: критические инциденты (Priority 1) принимаются в работу в течение 15 минут круглосуточно.
+    </div>
+
+    <!-- секция быстрого поиска -->
+    <section class="search-box" id="search-section">
+      <h2 class="section-title">Быстрый поиск по вопросам</h2>
+      <label class="search-box__label" for="faq-search">Введите код ошибки или ключевое слово:</label>
+      <input class="search-box__input" type="text" id="faq-search" placeholder="Например: Ошибка 502, резервное копирование, обновление...">
+    </section>
+
+    <!-- секция вопросов и ответов -->
+    <section class="faq-list" id="faq-section">
+      <h2 class="section-title">Часто задаваемые вопросы (FAQ)</h2>
+
+      <article class="faq-card">
+        <h3 class="faq-card__question">1. Как выполняется плановое обновление релизной версии ПО?</h3>
+        <p class="faq-card__answer">
+          Обновление выполняется в регламентное технологическое окно после создания полной резервной копии базы данных и конфигурационных файлов.
+          Перед накатом релиза на промышленный сервер пакет проходит обязательное дымовое тестирование на тестовом стенде.
+        </p>
+        <p class="faq-card__meta">Категория: Релизы и развёртывание | Статус: Актуально</p>
+      </article>
+
+      <article class="faq-card">
+        <h3 class="faq-card__question">2. Что делать при возникновении ошибки подключения к базе данных (код 503)?</h3>
+        <p class="faq-card__answer">
+          Необходимо проверить доступность службы СУБД, актуальность учётных данных в файле конфигурации и наличие свободного дискового пространства на сервере.
+          При превышении лимита активных сессий требуется перезапустить пул соединений и зафиксировать инцидент в журнале мониторинга.
+        </p>
+        <p class="faq-card__meta">Категория: Администрирование СУБД | Статус: Важно</p>
+      </article>
+
+      <article class="faq-card faq-card--critical">
+        <h3 class="faq-card__question">3. Каков порядок действий при обнаружении критической уязвимости?</h3>
+        <p class="faq-card__answer">
+          При выявлении уязвимости безопасности доступ к затронутому модулю временно ограничивается правилами межсетевого экрана до установки экстренного патча.
+          Информация немедленно передаётся инженеру информационной безопасности и руководителю группы сопровождения.
+        </p>
+        <p class="faq-card__meta">Категория: Информационная безопасность | Приоритет: Критический</p>
+      </article>
+
+      <article class="faq-card">
+        <h3 class="faq-card__question">4. Как настроить автоматическое резервное копирование журналов (логов)?</h3>
+        <p class="faq-card__answer">
+          Ротация и архивация журналов событий настраиваются через планировщик задач с глубиной хранения не менее 30 календарных дней.
+          Архивы автоматически шифруются и выгружаются в изолированное резервное хранилище.
+        </p>
+        <p class="faq-card__meta">Категория: Резервное копирование | Статус: Актуально</p>
+      </article>
+    </section>
+
+    <!-- секция полезных ссылок -->
+    <aside class="resources" id="links-section">
+      <h2 class="section-title">Полезные ссылки и регламенты</h2>
+      <ul class="resources__list">
+        <li class="resources__item">
+          <a class="resources__link" href="https://github.com" target="_blank">Репозиторий проектов сопровождения (GitHub)</a>
+        </li>
+        <li class="resources__item">
+          <a class="resources__link" href="#faq-section">Регламент обработки обращений пользователей (ITIL / ITSM)</a>
+        </li>
+        <li class="resources__item">
+          <a class="resources__link" href="#search-section">Инструкция по диагностике сетевых задержек и логов сервера</a>
+        </li>
+        <li class="resources__item resources__item--deprecated">
+          <a class="resources__link" href="#links-section">Архивная инструкция по развёртыванию версии 1.0 (устарела)</a>
+        </li>
+      </ul>
+    </aside>
+
+  </main>
+
+  <!-- подвал страницы -->
+  <footer class="page-footer">
+    <p class="page-footer__text">&copy; 2026 Центр сопровождения ПО | Ташулин Юрий Вячеславович, гр. ПИЖ-б-о-26-1 (г. Ставрополь)</p>
+    <!-- встроенный способ подключения css -->
+    <p class="page-footer__note" style="color: orange; text-decoration: underline;">
+      Внимание: для доступа к закрытым разделам документации требуется авторизация в корпоративной сети.
+    </p>
+  </footer>
+
+</body>
+</html>
