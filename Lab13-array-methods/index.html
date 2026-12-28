@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сквозная маркетинговая аналитика — Лабораторная работа №9</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__container">
+      <h1 class="header__title">Платформа сквозной маркетинговой аналитики</h1>
+      <p class="header__subtitle">Обработка кампаний, каналов и журнала событий методами массивов JS (Ташулин Ю.В., гр. ПИЖ-б-о-26-1)</p>
+    </div>
+  </header>
+
+  <main class="dashboard">
+
+    <!-- блок 1: валидация данных (some, every) и поиск (find, findIndex) -->
+    <section class="panel">
+      <h2 class="panel__title">1. Валидация данных и поиск по составным условиям (some, every, find, findIndex)</h2>
+      <ul id="validation-list" class="panel__list"></ul>
+    </section>
+
+    <!-- блок 2: агрегация и вложенная группировка (reduce, цепочки filter + reduce) -->
+    <section class="panel">
+      <h2 class="panel__title">2. Агрегация, цепочки методов и вложенная группировка (reduce)</h2>
+      <div id="reduce-container"></div>
+    </section>
+
+    <!-- блок 3: многоуровневая сортировка объектов, чисел и строк (sort) -->
+    <section class="panel">
+      <h2 class="panel__title">3. Многоуровневая сортировка кампаний и стабильность (sort)</h2>
+      <div id="sort-container"></div>
+    </section>
+
+    <!-- блок 4: преобразование массива в CSV-строку и обратно (join, split) -->
+    <section class="panel">
+      <h2 class="panel__title">4. Экспорт в CSV и обратный парсинг с пересчётом (join, split)</h2>
+      <div id="csv-container"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer__text">&copy; 2026 Платформа сквозной аналитики | Ташулин Юрий Вячеславович, г. Ставрополь</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

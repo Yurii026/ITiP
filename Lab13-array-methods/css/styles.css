@@ -1,0 +1,136 @@
+/* базовый сброс отступов и единый расчёт размеров */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1e293b;
+  background-color: #eef2f6;
+}
+
+/* шапка страницы */
+.header {
+  background-color: #1e293b;
+  color: #ffffff;
+  padding: 20px 16px;
+  border-bottom: 4px solid #2563eb;
+}
+
+.header__container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.header__title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.header__subtitle {
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+/* основной контейнер дашборда */
+.dashboard {
+  max-width: 1120px;
+  margin: 24px auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* карточка аналитического блока */
+.panel {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+
+.panel__title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.panel__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.panel__item {
+  padding: 8px 12px;
+  background-color: #f8fafc;
+  border-left: 3px solid #2563eb;
+  border-radius: 4px;
+}
+
+.panel__note {
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: #475569;
+}
+
+/* таблицы для наглядного вывода результатов */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  text-align: left;
+}
+
+.data-table th {
+  background-color: #f1f5f9;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.data-table tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+/* блок вывода csv-строки */
+.csv-preview {
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  background-color: #0f172a;
+  color: #e2e8f0;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 12px;
+  border-radius: 6px;
+  white-space: pre-wrap;
+}
+
+/* подвал страницы */
+.footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 13px;
+  color: #64748b;
+  border-top: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  margin-top: 32px;
+}
