@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сквозная маркетинговая аналитика — Лабораторная работа №10</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__container">
+      <div>
+        <h1 class="header__title">Платформа сквозной маркетинговой аналитики</h1>
+        <p class="header__subtitle">Асинхронная загрузка данных: retry, мягкая деградация и кэширование (Ташулин Ю.В., гр. ПИЖ-б-о-26-1)</p>
+      </div>
+      <label class="offline-toggle">
+        <input type="checkbox" id="offline-mode">
+        <span>Имитировать отключение сети</span>
+      </label>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- блок 1: цепочка промисов (then, catch, finally) -->
+    <section class="panel">
+      <h2 class="panel__title">1. Цепочка промисов (new Promise, then, catch, finally)</h2>
+      <div class="panel__actions">
+        <button class="btn" id="btn-chain-ok">Загрузить канал (успех)</button>
+        <button class="btn btn--danger" id="btn-chain-err">Загрузить с неверным ID (ошибка)</button>
+      </div>
+      <div class="output" id="output-chain">Нажмите кнопку для запуска цепочки промисов...</div>
+    </section>
+
+    <!-- блок 2: async/await, try/catch и кэширование в Map с TTL -->
+    <section class="panel">
+      <h2 class="panel__title">2. Синтаксис async/await с try/catch и кэширование в Map (TTL 10 сек)</h2>
+      <div class="panel__actions">
+        <button class="btn" id="btn-cache">Загрузить отчёт Яндекс Директ (с кэшем)</button>
+        <button class="btn btn--secondary" id="btn-cache-clear">Очистить кэш</button>
+      </div>
+      <div class="output" id="output-cache">Первый запрос загрузит данные за ~700 мс, повторный в течение 10 с вернёт из Map за 0 мс...</div>
+    </section>
+
+    <!-- блок 3: сравнение последовательного await и параллельного Promise.all -->
+    <section class="panel">
+      <h2 class="panel__title">3. Замер времени: последовательный await против Promise.all</h2>
+      <div class="panel__actions">
+        <button class="btn" id="btn-compare">Запустить сравнение (3 канала по 600 мс)</button>
+      </div>
+      <div class="output" id="output-compare">Сравнение времени выполнения 3 независимых запросов...</div>
+    </section>
+
+    <!-- блок 4: Promise.race (таймаут) и отмена через AbortController -->
+    <section class="panel">
+      <h2 class="panel__title">4. Таймаут через Promise.race и отмена запроса (AbortController)</h2>
+      <div class="panel__actions">
+        <button class="btn" id="btn-race">Запрос с таймаутом 400 мс (сервер отвечает 900 мс)</button>
+        <button class="btn btn--secondary" id="btn-abort-start">Запустить долгий отчёт (2000 мс)</button>
+        <button class="btn btn--danger" id="btn-abort-cancel" disabled>Отменить запрос</button>
+      </div>
+      <div class="output" id="output-race">Проверка ограничения времени ожидания и принудительной отмены...</div>
+    </section>
+
+    <!-- блок 5: экспоненциальный retry, очередь и мягкая деградация (Promise.allSettled) -->
+    <section class="panel">
+      <h2 class="panel__title">5. Экспоненциальный retry и мягкая деградация (Promise.all vs Promise.allSettled)</h2>
+      <div class="panel__actions">
+        <button class="btn" id="btn-retry">Запрос нестабильного API (retry с задержкой)</button>
+        <button class="btn" id="btn-settled">Сравнить Promise.all и Promise.allSettled (частичный сбой)</button>
+      </div>
+      <div class="output" id="output-settled">При сбое одного из каналов панель продолжит работу с доступными данными...</div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Платформа сквозной аналитики | Ташулин Юрий Вячеславович, г. Ставрополь</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
