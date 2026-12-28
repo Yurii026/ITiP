@@ -1,0 +1,390 @@
+/* css-переменные для единого управления сеткой и цветами */
+:root {
+  --gap-main: 14px;
+  --gap-inner: 12px;
+  --sidebar-width: 240px;
+  --color-bg: #eef2f6;
+  --color-surface: #ffffff;
+  --color-sidebar: #1e293b;
+  --color-text: #1e293b;
+  --color-muted: #64748b;
+  --color-border: #cbd5e1;
+  --color-accent: #2563eb;
+  --color-ok: #16a34a;
+  --color-alert: #dc2626;
+  --radius-md: 8px;
+}
+
+/* глобальный сброс отступов */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  font-size: clamp(0.875rem, 1vw, 0.95rem);
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+/* главный каркас панели: именованные линии и карта из 8 областей */
+.dash {
+  display: grid;
+  grid-template-columns:
+    [sidebar-start] var(--sidebar-width)
+    [content-start] minmax(160px, 1fr)
+    [mid-line] minmax(160px, 1fr)
+    [summary-start] minmax(min-content, max-content)
+    [grid-end];
+  grid-template-rows:
+    [header-start] auto
+    [kpi-start] auto
+    [widgets-start] 1fr
+    [bottom-start] auto
+    [footer-start] auto
+    [grid-end];
+  grid-template-areas:
+    "header  header  header  header"
+    "sidebar kpi     kpi     summary"
+    "sidebar widgets widgets summary"
+    "sidebar budget  events  summary"
+    "footer  footer  footer  footer";
+  gap: var(--gap-main);
+  min-height: 100vh;
+  padding: var(--gap-main);
+}
+
+/* привязка 8 блоков к именованным областям сетки */
+.dash__header {
+  grid-area: header;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--gap-inner);
+  padding: 14px 20px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.dash__sidebar {
+  grid-area: sidebar;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px 14px;
+  background-color: var(--color-sidebar);
+  color: #f8fafc;
+  border-radius: var(--radius-md);
+}
+
+.dash__kpi {
+  grid-area: kpi;
+}
+
+.dash__widgets {
+  grid-area: widgets;
+}
+
+.dash__summary {
+  grid-area: summary;
+  padding: 16px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.dash__budget {
+  grid-area: budget;
+  padding: 16px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.dash__events {
+  grid-area: events;
+  padding: 16px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.dash__footer {
+  grid-area: footer;
+  padding: 12px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-muted);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* внутреннее оформление шапки на flexbox */
+.dash__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dash__badge {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4px 10px;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--color-accent);
+  border-radius: 6px;
+}
+
+.dash__title {
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-weight: 700;
+}
+
+.dash__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+/* навигация в боковой панели */
+.dash-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dash-nav__link {
+  display: block;
+  padding: 9px 12px;
+  color: #cbd5e1;
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  border-radius: 4px;
+}
+
+.dash-nav__link:hover,
+.dash-nav__link--active {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-left-color: #38bdf8;
+}
+
+/* демонстрация функции fit-content() в сетке боковой панели */
+.fit-box {
+  display: grid;
+  grid-template-columns: fit-content(180px);
+  gap: 4px;
+  padding: 10px 12px;
+  background-color: rgba(56, 189, 248, 0.12);
+  border: 1px solid #38bdf8;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.fit-box__label {
+  font-weight: 700;
+  color: #7dd3fc;
+}
+
+.dash__student {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.dash__student-name {
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* адаптивная сетка карточек kpi без медиазапросов (repeat + auto-fit + minmax) */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--gap-inner);
+}
+
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-accent);
+  border-radius: var(--radius-md);
+}
+
+.kpi-card--alert {
+  border-top-color: var(--color-alert);
+}
+
+.kpi-card__name {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.kpi-card__value {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* плотная упаковка виджетов разного размера (grid-auto-flow: dense и span) */
+.widget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-auto-flow: dense;
+  gap: var(--gap-inner);
+}
+
+.widget {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* виджет-кирпич на 2 колонки */
+.widget--wide {
+  grid-column: span 2;
+}
+
+/* высокий виджет на 2 строки */
+.widget--tall {
+  grid-row: span 2;
+}
+
+.widget__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.widget__title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.widget__desc {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+/* список сводки по каналам с использованием min-content и max-content */
+.summary-list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.summary-list__item {
+  display: grid;
+  grid-template-columns: min-content max-content;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.summary-list__key {
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+/* журнал событий */
+.event-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.event-list__item {
+  padding: 6px 10px;
+  border-left: 3px solid var(--color-accent);
+  background-color: #f8fafc;
+}
+
+.event-list__item--alert {
+  border-left-color: var(--color-alert);
+  background-color: #fef2f2;
+}
+
+/* статусные бейджи */
+.tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.tag--ok {
+  color: #ffffff;
+  background-color: var(--color-ok);
+}
+
+.tag--alert {
+  color: #ffffff;
+  background-color: var(--color-alert);
+}
+
+/* адаптация карты областей для экранов меньше 1024px */
+@media (max-width: 1024px) {
+  .dash {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "kpi"
+      "widgets"
+      "summary"
+      "budget"
+      "events"
+      "footer";
+  }
+
+  .dash-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .widget--wide {
+    grid-column: span 1;
+  }
+
+  .widget--tall {
+    grid-row: span 1;
+  }
+}
