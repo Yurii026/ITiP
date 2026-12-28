@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сквозная маркетинговая аналитика | Лабораторная работа №6</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- основной каркас приложения на css grid (8 именованных областей) -->
+  <div class="dash">
+
+    <!-- область 1: шапка панели -->
+    <header class="dash__header">
+      <div class="dash__brand">
+        <span class="dash__badge">ROI</span>
+        <h1 class="dash__title">Панель сквозной маркетинговой аналитики</h1>
+      </div>
+      <div class="dash__meta">
+        <span class="tag tag--ok">Интеграция CRM: Активна</span>
+        <span class="dash__period">Отчётный период: Декабрь 2026</span>
+      </div>
+    </header>
+
+    <!-- область 2: боковое навигационное меню -->
+    <aside class="dash__sidebar">
+      <nav class="dash-nav">
+        <a class="dash-nav__link dash-nav__link--active" href="#kpi">Ключевые метрики</a>
+        <a class="dash-nav__link" href="#widgets">Виджеты каналов</a>
+        <a class="dash-nav__link" href="#funnel">Воронка и бюджет</a>
+        <a class="dash-nav__link" href="#events">Журнал лидов</a>
+      </nav>
+
+      <!-- демонстрация функции fit-content() в боковой панели -->
+      <div class="fit-box">
+        <span class="fit-box__label">Охват кампаний:</span>
+        <span class="fit-box__value">1 240 000 показов (высокая активность)</span>
+      </div>
+
+      <div class="dash__student">
+        <p class="dash__student-name">Ташулин Юрий Вячеславович</p>
+        <p class="dash__student-group">гр. ПИЖ-б-о-26-1, г. Ставрополь</p>
+      </div>
+    </aside>
+
+    <!-- область 3: адаптивная сетка карточек kpi (repeat + auto-fit + minmax) -->
+    <section class="dash__kpi" id="kpi">
+      <h2 class="section-title">Ключевые показатели эффективности (KPI)</h2>
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <h3 class="kpi-card__name">Общий бюджет</h3>
+          <p class="kpi-card__value">840 000 ₽</p>
+          <span class="tag tag--ok">Лимит в норме</span>
+        </article>
+        <article class="kpi-card">
+          <h3 class="kpi-card__name">Окупаемость (ROI)</h3>
+          <p class="kpi-card__value">318%</p>
+          <span class="tag tag--ok">+24% к прошлому мес.</span>
+        </article>
+        <article class="kpi-card kpi-card--alert">
+          <h3 class="kpi-card__name">Конверсия в продажу</h3>
+          <p class="kpi-card__value">3.42%</p>
+          <span class="tag tag--alert">Ниже цели 4.0%</span>
+        </article>
+        <article class="kpi-card">
+          <h3 class="kpi-card__name">Выручка по каналам</h3>
+          <p class="kpi-card__value">3 511 200 ₽</p>
+          <span class="tag tag--ok">План выполнен</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- область 4: плотная упаковка виджетов разного размера (grid-auto-flow: dense и span) -->
+    <section class="dash__widgets" id="widgets">
+      <h2 class="section-title">Аналитика рекламных каналов (плотная сетка dense)</h2>
+      <div class="widget-grid">
+        <!-- виджет-кирпич на 2 колонки -->
+        <article class="widget widget--wide">
+          <div class="widget__top">
+            <h3 class="widget__title">Яндекс Директ (Поисковые кампании)</h3>
+            <span class="tag tag--ok">ROI 410%</span>
+          </div>
+          <p class="widget__desc">Бюджет: 380 000 ₽ | Лиды: 412 | Конверсия в сделку: 5.1% | Выручка: 1 938 000 ₽</p>
+        </article>
+
+        <!-- обычный виджет -->
+        <article class="widget">
+          <div class="widget__top">
+            <h3 class="widget__title">ВКонтакте</h3>
+            <span class="tag tag--ok">ROI 265%</span>
+          </div>
+          <p class="widget__desc">Бюджет: 210 000 ₽ | Конверсия: 3.2%</p>
+        </article>
+
+        <!-- высокий виджет на 2 строки -->
+        <article class="widget widget--tall">
+          <div class="widget__top">
+            <h3 class="widget__title">SEO и органика</h3>
+            <span class="tag tag--ok">ROI 520%</span>
+          </div>
+          <p class="widget__desc">Бюджет: 120 000 ₽ | Органический трафик: 48 500 визитов | Конверсия: 4.4% | Выручка: 744 000 ₽</p>
+        </article>
+
+        <!-- обычный виджет, который плотно заполнит пустую ячейку благодаря dense -->
+        <article class="widget">
+          <div class="widget__top">
+            <h3 class="widget__title">Email-рассылки</h3>
+            <span class="tag tag--ok">ROI 340%</span>
+          </div>
+          <p class="widget__desc">Бюджет: 50 000 ₽ | Конверсия: 2.8%</p>
+        </article>
+
+        <article class="widget widget--wide">
+          <div class="widget__top">
+            <h3 class="widget__title">Telegram Ads (Тематические каналы)</h3>
+            <span class="tag tag--alert">ROI 145%</span>
+          </div>
+          <p class="widget__desc">Бюджет: 80 000 ₽ | Лиды: 64 | Конверсия в сделку: 1.9% | Выручка: 196 000 ₽</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- область 5: правая панель сводки (minmax(min-content, max-content)) -->
+    <aside class="dash__summary">
+      <h2 class="section-title">Сводка по каналам</h2>
+      <ul class="summary-list">
+        <li class="summary-list__item">
+          <span class="summary-list__key">Поиск:</span>
+          <span class="summary-list__val">45.2% бюджета</span>
+        </li>
+        <li class="summary-list__item">
+          <span class="summary-list__key">Соцсети:</span>
+          <span class="summary-list__val">25.0% бюджета</span>
+        </li>
+        <li class="summary-list__item">
+          <span class="summary-list__key">SEO:</span>
+          <span class="summary-list__val">14.3% бюджета</span>
+        </li>
+        <li class="summary-list__item">
+          <span class="summary-list__key">Telegram:</span>
+          <span class="summary-list__val">9.5% бюджета</span>
+        </li>
+        <li class="summary-list__item">
+          <span class="summary-list__key">Email:</span>
+          <span class="summary-list__val">6.0% бюджета</span>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- область 6: блок распределения бюджета -->
+    <section class="dash__budget" id="funnel">
+      <h2 class="section-title">Структура расходов</h2>
+      <p class="dash__text">Основная доля маркетингового бюджета (70.2%) сосредоточена в перформанс-каналах с быстрой окупаемостью и сквозной атрибуцией до оплаты в CRM.</p>
+    </section>
+
+    <!-- область 7: журнал последних конверсий -->
+    <section class="dash__events" id="events">
+      <h2 class="section-title">Журнал сквозной аналитики</h2>
+      <ul class="event-list">
+        <li class="event-list__item">03:45 — Сделка закрыта (канал Яндекс Директ), чек 42 000 ₽</li>
+        <li class="event-list__item event-list__item--alert">03:50 — Снижение конверсии ниже 2.0% в кампании Telegram Ads</li>
+        <li class="event-list__item">03:55 — Новый лид с органического поиска, категория B2B</li>
+      </ul>
+    </section>
+
+    <!-- область 8: подвал панели -->
+    <footer class="dash__footer">
+      <p class="dash__footer-text">&copy; 2026 Панель сквозной маркетинговой аналитики | Ташулин Юрий Вячеславович, гр. ПИЖ-б-о-26-1</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
