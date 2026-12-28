@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Панель аналитики маркетинга | Лабораторная работа №5</title>
+  <!-- подключение внешней таблицы стилей -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- общий каркас дашборда на flexbox -->
+  <div class="dashboard">
+
+    <!-- липкая боковая панель навигации фиксированной ширины -->
+    <aside class="dashboard__sidebar">
+      <div class="dashboard__brand">
+        <span class="dashboard__badge">MA</span>
+        <h2 class="dashboard__logo">MarketPulse</h2>
+      </div>
+
+      <nav class="nav">
+        <a class="nav__link nav__link--active" href="#kpi-section">Сводка KPI</a>
+        <a class="nav__link" href="#budget-section">Распределение бюджета</a>
+        <a class="nav__link" href="#channels-section">Рекламные каналы</a>
+        <a class="nav__link" href="#events-section">Лента конверсий</a>
+      </nav>
+
+      <!-- демонстрация разницы content-box и border-box в боковой панели -->
+      <div class="box-demo">
+        <p class="box-demo__title">Контроль лимита (content-box)</p>
+        <p class="box-demo__text">Расход: 412 500 ₽ из 500 000 ₽</p>
+      </div>
+
+      <div class="dashboard__user">
+        <p class="dashboard__user-name">Ташулин Юрий Вячеславович</p>
+        <p class="dashboard__user-meta">гр. ПИЖ-б-о-26-1, г. Ставрополь</p>
+      </div>
+    </aside>
+
+    <!-- основная растягиваемая рабочая область -->
+    <main class="dashboard__main">
+
+      <!-- строка заголовка -->
+      <header class="topbar">
+        <h1 class="topbar__title">Панель аналитики маркетинга</h1>
+        <div class="topbar__status">
+          <span class="status status--ok">Трекинг активен</span>
+          <time class="topbar__time" datetime="2026-12-28T03:35">Период: Декабрь 2026</time>
+        </div>
+      </header>
+
+      <!-- секция ключевых показателей с переносом и align-content -->
+      <section class="kpi-section" id="kpi-section">
+        <h2 class="section-heading">Ключевые метрики эффективности</h2>
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <h3 class="kpi-card__name">Общий рекламный бюджет</h3>
+            <p class="kpi-card__value">500 000 ₽</p>
+            <span class="status status--ok">Освоено 82.5%</span>
+          </article>
+
+          <article class="kpi-card">
+            <h3 class="kpi-card__name">Средняя конверсия (CR)</h3>
+            <p class="kpi-card__value">4.85%</p>
+            <span class="status status--ok">Рост +0.6%</span>
+          </article>
+
+          <article class="kpi-card kpi-card--warning">
+            <h3 class="kpi-card__name">Средняя стоимость лида (CPL)</h3>
+            <p class="kpi-card__value">1 140 ₽</p>
+            <span class="status status--warning">Выше плана на 90 ₽</span>
+          </article>
+
+          <article class="kpi-card">
+            <h3 class="kpi-card__name">Привлечено лидов</h3>
+            <p class="kpi-card__value">362</p>
+            <span class="status status--ok">План выполнен</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- демонстрация разных коэффициентов flex-grow, flex-shrink и flex-basis в процентах -->
+      <section class="budget-section" id="budget-section">
+        <h2 class="section-heading">Распределение бюджета (flex-grow / flex-basis)</h2>
+        <div class="budget-row">
+          <div class="budget-item budget-item--search">
+            <span class="budget-item__label">Поисковая реклама (flex-grow: 2)</span>
+            <strong class="budget-item__amount">250 000 ₽</strong>
+          </div>
+          <div class="budget-item budget-item--social">
+            <span class="budget-item__label">Таргетинг в соцсетях (flex-grow: 1)</span>
+            <strong class="budget-item__amount">150 000 ₽</strong>
+          </div>
+          <div class="budget-item budget-item--media">
+            <span class="budget-item__label">Медийные сети (flex-basis: 20%)</span>
+            <strong class="budget-item__amount">100 000 ₽</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- карточки рекламных каналов с перестановкой через order и обрезкой длинного текста -->
+      <section class="channels-section" id="channels-section">
+        <h2 class="section-heading">Эффективность рекламных каналов</h2>
+        <div class="channels-grid">
+
+          <article class="channel-card channel-card--second">
+            <div class="channel-card__header">
+              <h3 class="channel-card__title" title="Таргетированная реклама ВКонтакте (Ретаргетинг активной аудитории)">
+                Таргетированная реклама ВКонтакте (Ретаргетинг активной аудитории)
+              </h3>
+              <span class="channel-card__tag">Соцсети</span>
+            </div>
+            <p class="channel-card__stats">Бюджет: 150 000 ₽ | Конверсия: 4.1% | CPL: 1 210 ₽</p>
+            <span class="channel-card__note">Средняя окупаемость</span>
+          </article>
+
+          <article class="channel-card channel-card--first">
+            <div class="channel-card__header">
+              <h3 class="channel-card__title" title="Контекстная реклама Яндекс Директ (Поисковые коммерческие запросы)">
+                Контекстная реклама Яндекс Директ (Поисковые коммерческие запросы)
+              </h3>
+              <span class="channel-card__tag">Поиск</span>
+            </div>
+            <p class="channel-card__stats">Бюджет: 250 000 ₽ | Конверсия: 6.2% | CPL: 980 ₽</p>
+            <span class="channel-card__note channel-card__note--accent">Лидер по конверсии (order: -1)</span>
+          </article>
+
+          <article class="channel-card channel-card--third">
+            <div class="channel-card__header">
+              <h3 class="channel-card__title" title="Партнёрская медийная сеть и нативные интеграции в тематических блогах">
+                Партнёрская медийная сеть и нативные интеграции в тематических блогах
+              </h3>
+              <span class="channel-card__tag">Медиа</span>
+            </div>
+            <p class="channel-card__stats">Бюджет: 100 000 ₽ | Конверсия: 2.9% | CPL: 1 450 ₽</p>
+            <span class="channel-card__note">Требует оптимизации ставок</span>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- лента последних конверсий и демонстрация предотвращения схлопывания отступов -->
+      <section class="events-section" id="events-section">
+        <h2 class="section-heading">Журнал последних конверсий и событий</h2>
+        <div class="margin-demo">
+          <p class="margin-demo__first">Первый блок с нижним отступом margin-bottom: 16px.</p>
+          <p class="margin-demo__second">Второй блок с верхним отступом margin-top: 12px (внутри flex-контейнера отступы не схлопываются и суммируются до 28px).</p>
+        </div>
+        <ul class="event-log">
+          <li class="event-log__item">03:18 — Получен лид из канала «Яндекс Директ», стоимость 940 ₽</li>
+          <li class="event-log__item event-log__item--warning">03:24 — Превышен дневной порог CPL в кампании «Медийные сети»</li>
+          <li class="event-log__item">03:31 — Зафиксирована заявка из канала «ВКонтакте», конверсия 4.3%</li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>
